@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const PRODUCTION_API_FALLBACK = "https://real-time-sign-language-translator-coc0.onrender.com";
+const PRODUCTION_API_FALLBACK = "https://real-time-sign-language-translator-phi.vercel.app";
 const API_URL =
   process.env.REACT_APP_API_URL ||
   (window.location.hostname === "localhost"
