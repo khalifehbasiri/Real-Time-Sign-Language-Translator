@@ -1,11 +1,5 @@
-tensorflow
-keras
+ai-edge-litert
 numpy
-pandas
-scikit-learn
-opencv-python
-matplotlib
 flask
 flask-cors
-mediapipe
 gunicorn

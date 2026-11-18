@@ -45,7 +45,8 @@ flowchart LR
 │  ├─ extract_landmarks.py
 │  ├─ train_landmark_model.py
 │  ├─ requirements.txt
-│  ├─ requirements-prod.txt
+│  ├─ requirements-training.txt
+│  ├─ vercel.json
 │  └─ Dockerfile
 └─ README.md
 ```
@@ -74,22 +75,23 @@ npm start
 
 Frontend runs on `http://localhost:3000`.
 
-## Render Deployment (Backend)
+## Vercel Deployment
 
-To reduce cold-start overhead on Render free instances, use the slim runtime dependency file:
+Deploy `sign-language-alphabet` as a Flask project on Vercel. Vercel uses Python
+3.12 and installs the inference dependencies from `requirements.txt`. Include
+`landmark_model.tflite` and `label_map.json` with the backend.
 
-- **Root Directory:** `sign-language-alphabet`
-- **Build Command:** `pip install -r requirements-prod.txt`
-- **Start Command:** `gunicorn app:app --bind 0.0.0.0:$PORT --timeout 120 --workers 1 --threads 1`
-- **Health Check Path:** `/`
-
-Use `requirements.txt` for local training/conversion and `requirements-prod.txt` for Render runtime.
-Render serves `landmark_model.tflite`; convert it locally from `landmark_model.h5` before deploying.
+After deploying the backend, check `GET /healthz` and send a sample to
+`POST /predict`. Set `REACT_APP_API_URL` to the backend's Vercel URL in the
+frontend project and redeploy the frontend to apply it. The backend accepts
+requests from the production frontend and localhost. Set `ALLOWED_ORIGINS` to
+a comma-separated list if deploying the frontend to additional domains.
 
 ## Model Training
 
 Training scripts are included in `sign-language-alphabet/extract_landmarks.py` and
 `sign-language-alphabet/train_landmark_model.py`.
+Install `requirements-training.txt` for training and model conversion.
 
 ## Model Conversion
 

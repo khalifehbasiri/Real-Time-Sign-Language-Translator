@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "flask",
+  "functions": {
+    "app.py": {
+      "excludeFiles": "{*.h5,*.npz,*.task,train*.py,extract_landmarks.py,convert_to_tflite.py}"
+    }
+  }
+}

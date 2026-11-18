@@ -1,5 +1,1 @@
-ai-edge-litert
-numpy
-flask
-flask-cors
-gunicorn
+-r requirements.txt
