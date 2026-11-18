@@ -172,17 +172,16 @@ function App() {
               </div>
 
               <div className="gesture-visual" aria-label="Illustration of a hand being mapped into a recognized letter">
-                <div className="gesture-label gesture-label-top">Hand map / 21 pts</div>
+                <div className="gesture-label gesture-label-top">Hand map</div>
                 <svg className="hand-map" viewBox="0 0 430 500" role="img" aria-label="Tracked hand landmark illustration">
                   <g className="map-lines">
-                    <path d="M195 421 L165 342 L104 289 L76 238 M165 342 L143 254 L137 164 L145 77 M183 332 L190 224 L200 114 L209 42 M205 332 L237 225 L260 127 L272 61 M224 347 L278 273 L315 207 L334 142 M225 375 L302 350 L350 318 L381 282" />
+                    <path d="M195 421 L165 342 L104 289 L76 238 M165 342 L143 254 L137 164 L145 77 M183 332 L190 224 L200 114 L209 42 M205 332 L237 225 L260 127 L272 61 M224 347 L278 273 L315 207 L334 142" />
                   </g>
                   <g className="map-points">
                     {[
                       [195,421],[165,342],[104,289],[76,238],[143,254],[137,164],[145,77],
                       [190,224],[200,114],[209,42],[237,225],[260,127],
-                      [272,61],[224,347],[278,273],[315,207],[334,142],[225,375],[302,350],
-                      [350,318],[381,282]
+                      [272,61],[224,347],[278,273],[315,207],[334,142]
                     ].map(([cx, cy], index) => <circle key={index} cx={cx} cy={cy} r={index === 0 ? 9 : 6} />)}
                   </g>
                 </svg>
