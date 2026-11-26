@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import './App.css';
 import HandTracking from './components/HandTracking';
 
+const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
 function App() {
   const [currentView, setCurrentView] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -10,6 +12,8 @@ function App() {
   const [lastUpdated, setLastUpdated] = useState(null);
   const [translationText, setTranslationText] = useState("");
   const [apiError, setApiError] = useState("");
+  const [guideOpen, setGuideOpen] = useState(false);
+  const [guideLetter, setGuideLetter] = useState('A');
 
   // Predictions below this confidence are treated as uncertain: we surface the
   // confidence bar but withhold the letter so weak guesses can't be added.
@@ -67,6 +71,14 @@ function App() {
   const goTo = (view) => {
     setCurrentView(view);
     setMenuOpen(false);
+    setGuideOpen(false);
+  };
+
+  const toggleGuide = () => {
+    if (!guideOpen && alphabet.includes(currentPrediction)) {
+      setGuideLetter(currentPrediction);
+    }
+    setGuideOpen((open) => !open);
   };
 
   const confidencePercent = confidence !== null ? Math.round(confidence * 100) : 0;
@@ -149,7 +161,6 @@ function App() {
           <section className="landing">
             <section className="hero">
               <div className="hero-copy">
-                <p className="eyebrow"><span aria-hidden="true">●</span> Live gesture recognition</p>
                 <h1 className="hero-title">
                   Your hands have <span className="accent-underline">something to say.</span>
                 </h1>
@@ -211,7 +222,6 @@ function App() {
 
             <section className="section process-section" id="how-it-works">
               <div className="section-head">
-                <p className="eyebrow">From gesture to language</p>
                 <h2>Four small steps.<br />One clear message.</h2>
                 <p className="section-lead">
                   Each frame becomes a normalized map of your hand, then a lightweight model
@@ -254,7 +264,6 @@ function App() {
                   <small>Builder / Engineer</small>
                 </div>
                 <div className="about-copy">
-                  <p className="eyebrow">Built with purpose</p>
                   <h2>Technology should make communication feel easier.</h2>
                   <p>
                     I'm Khalifeh Basiri, a software engineer building practical AI apps focused on
@@ -275,7 +284,6 @@ function App() {
             </section>
 
             <section className="cta-band">
-              <p className="eyebrow">Ready when you are</p>
               <h2>Make your first sign.</h2>
               <p>Open the studio, center your hand, and see your gesture become text.</p>
               <button className="cta-pill cta-lg" type="button" onClick={() => goTo("translator")}>
@@ -287,21 +295,68 @@ function App() {
           <section className="translator">
             <header className="translator-head">
               <div>
-                <p className="eyebrow">Translation studio</p>
                 <h1>Sign clearly. Build your message.</h1>
                 <p className="translator-intro">Keep one hand in frame, then add each confident letter to your sentence.</p>
               </div>
-              <span className="status-badge">
-                <span className="status-dot" aria-hidden="true" />
-                Tracking Active
-              </span>
+              <button
+                className="ghost-pill guide-toggle"
+                type="button"
+                onClick={toggleGuide}
+                aria-expanded={guideOpen}
+                aria-controls={guideOpen ? 'alphabet-guide' : undefined}
+              >
+                {guideOpen ? 'Hide alphabet guide' : 'View alphabet guide'}
+                <span aria-hidden="true">{guideOpen ? '−' : '+'}</span>
+              </button>
             </header>
+
+            {guideOpen && (
+              <section className="alphabet-guide" id="alphabet-guide" aria-label="ASL alphabet guide">
+                <div className="alphabet-guide-head">
+                  <div>
+                    <h2>ASL alphabet</h2>
+                    <p>Choose a letter to check its handshape, then try it in the camera.</p>
+                  </div>
+                </div>
+                <div className="alphabet-guide-content">
+                  <div className="alphabet-guide-preview">
+                    <img
+                      src={`${process.env.PUBLIC_URL}/asl-guide/${guideLetter.toLowerCase()}.svg`}
+                      alt={`ASL handshape for the letter ${guideLetter}`}
+                    />
+                    <strong aria-hidden="true">{guideLetter}</strong>
+                  </div>
+                  <div className="alphabet-guide-picker">
+                    <div className="alphabet-guide-letters" role="group" aria-label="Choose an ASL letter">
+                      {alphabet.map((letter) => (
+                        <button
+                          key={letter}
+                          className={`alphabet-letter ${guideLetter === letter ? 'alphabet-letter-active' : ''}`}
+                          type="button"
+                          aria-label={`Show sign for ${letter}`}
+                          aria-pressed={guideLetter === letter}
+                          onClick={() => setGuideLetter(letter)}
+                        >
+                          {letter}
+                        </button>
+                      ))}
+                    </div>
+                    <p className="alphabet-guide-note">
+                      J and Z require movement. These drawings show their handshapes, but this version
+                      reads one frame at a time and cannot reliably translate those two letters.
+                    </p>
+                    <a className="alphabet-guide-credit" href="https://commons.wikimedia.org/wiki/Category:ASL_letters" target="_blank" rel="noreferrer">
+                      Hand illustrations: wpclipart.com, public domain ↗
+                    </a>
+                  </div>
+                </div>
+              </section>
+            )}
 
             <div className="main-content">
               <section className="panel camera-box">
                 <div className="panel-title-row">
                   <div>
-                    <span className="panel-kicker">Input 01</span>
                     <h2>Camera</h2>
                   </div>
                   <span className="live-chip"><i aria-hidden="true" /> Live</span>
@@ -319,7 +374,6 @@ function App() {
               <section className="panel translation-box">
                 <div className="panel-title-row">
                   <div>
-                    <span className="panel-kicker">Output 02</span>
                     <h2>Your message</h2>
                   </div>
                   <button className="ghost-pill ghost-sm" type="button" onClick={clearTranslation}>
@@ -385,7 +439,6 @@ function App() {
 
             <section className="translator-extras">
               <article className="panel info-card">
-                <span className="panel-kicker">For a clearer read</span>
                 <h3>Set up your space</h3>
                 <ul>
                   <li>Keep your hand centered in the frame for best confidence.</li>
@@ -394,12 +447,12 @@ function App() {
                 </ul>
               </article>
               <article className="panel info-card">
-                <span className="panel-kicker">Behind the build</span>
-                <h3>Explore the project</h3>
-                <p>See more accessibility and AI work by Khalifeh.</p>
-                <a className="text-link" href="https://kbasiri.com" target="_blank" rel="noreferrer">
-                  https://kbasiri.com →
-                </a>
+                <h3>Current limitations</h3>
+                <p>
+                  The model recognizes individual hand positions, not motion. J and Z require movement,
+                  so their predictions may be inaccurate. It also reads fingerspelled letters rather
+                  than full ASL signs or sentences.
+                </p>
               </article>
             </section>
           </section>
